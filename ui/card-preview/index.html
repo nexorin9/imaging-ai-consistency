@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卡片预览校验页 · 影像 AI 模型一致性评估系统</title>
+<!-- 令牌唯一真源：design-system/tokens.css（颜色 / 字号 / 间距 / 圆角 / 阴影 / 动效） -->
+<link rel="stylesheet" href="../../design-system/tokens.css">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+
+<a class="skip-link" href="#stage">跳到卡片预览</a>
+
+<!-- 图标：Lucide（MIT）内联 SVG 子集。stroke-width 1.75，色值走 currentColor，禁止 emoji 当图标。 -->
+<svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ic-layers" viewBox="0 0 24 24">
+    <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
+    <path d="m6.08 9.5-3.5 1.6a1 1 0 0 0 0 1.81l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9a1 1 0 0 0 0-1.83l-3.5-1.59"/>
+    <path d="m6.08 14.5-3.5 1.6a1 1 0 0 0 0 1.81l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9a1 1 0 0 0 0-1.83l-3.5-1.59"/>
+  </symbol>
+  <symbol id="ic-file-text" viewBox="0 0 24 24">
+    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+    <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+    <path d="M16 13H8"/>
+    <path d="M16 17H8"/>
+    <path d="M10 9H8"/>
+  </symbol>
+  <symbol id="ic-info" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="M12 16v-4"/>
+    <path d="M12 8h.01"/>
+  </symbol>
+  <symbol id="ic-check-circle" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="m9 12 2 2 4-4"/>
+  </symbol>
+  <symbol id="ic-alert-circle" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="M12 8v4"/>
+    <path d="M12 16h.01"/>
+  </symbol>
+  <symbol id="ic-x-circle" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="m15 9-6 6"/>
+    <path d="m9 9 6 6"/>
+  </symbol>
+  <symbol id="ic-clipboard" viewBox="0 0 24 24">
+    <rect width="8" height="4" x="8" y="2" rx="1" ry="1"/>
+    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+  </symbol>
+  <symbol id="ic-arrow-left-right" viewBox="0 0 24 24">
+    <path d="m8 3-4 4 4 4"/>
+    <path d="M4 7h16"/>
+    <path d="m16 21 4-4-4-4"/>
+    <path d="M20 17H4"/>
+  </symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24">
+    <path d="M20 6 9 17l-5-5"/>
+  </symbol>
+  <symbol id="ic-pen" viewBox="0 0 24 24">
+    <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+    <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/>
+  </symbol>
+  <symbol id="ic-download" viewBox="0 0 24 24">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+    <polyline points="7 10 12 15 17 10"/>
+    <line x1="12" x2="12" y1="15" y2="3"/>
+  </symbol>
+  <symbol id="ic-copy" viewBox="0 0 24 24">
+    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+  </symbol>
+  <symbol id="ic-refresh" viewBox="0 0 24 24">
+    <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+    <path d="M21 3v5h-5"/>
+    <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+    <path d="M8 16H3v5"/>
+  </symbol>
+  <symbol id="ic-inbox" viewBox="0 0 24 24">
+    <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/>
+    <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+  </symbol>
+  <symbol id="ic-alert-triangle" viewBox="0 0 24 24">
+    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/>
+    <path d="M12 9v4"/>
+    <path d="M12 17h.01"/>
+  </symbol>
+</svg>
+
+<div class="app">
+
+  <aside class="sidebar" aria-label="预览页导航">
+    <div class="brand">
+      <span class="brand-mark"><svg class="icon"><use href="#ic-layers"></use></svg></span>
+      <span class="brand-text">
+        <span class="brand-name">影像 AI 一致性评估</span>
+        <span class="brand-sub">卡片预览校验页</span>
+      </span>
+    </div>
+    <nav class="nav">
+      <a class="nav-item is-active" href="#stage" aria-current="page">
+        <svg class="icon"><use href="#ic-layers"></use></svg><span>评估卡预览</span>
+      </a>
+      <a class="nav-item" href="#state-switch">
+        <svg class="icon"><use href="#ic-check-circle"></use></svg><span>七态清单</span>
+      </a>
+      <a class="nav-item" href="#payload-panel">
+        <svg class="icon"><use href="#ic-file-text"></use></svg><span>卡片 payload</span>
+      </a>
+    </nav>
+    <p class="sidebar-note">开发期容器：灌入真实样例跑出的卡片 payload，只核对排版、状态与信息层级，不发群消息。</p>
+  </aside>
+
+  <main class="content">
+
+    <header class="page-head">
+      <div class="page-head-text">
+        <h1 class="page-title">卡片预览校验页</h1>
+        <p class="page-desc">真正交付的是群消息流里的评估卡。本页用同一套令牌渲染由真实样例跑出的卡片 payload，覆盖七态与三变体；不发消息、不调接口。</p>
+      </div>
+      <div class="page-head-side">
+        <button type="button" class="btn btn-secondary" id="copy-payload">
+          <svg class="icon"><use href="#ic-copy"></use></svg><span>复制 payload JSON</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="panel" id="state-switch">
+      <h2 class="panel-title">样例状态</h2>
+      <p class="panel-desc">七态逐一可切换。悬停 / 按下 / 焦点可见三态由状态属性静态化，便于截图核对，不必真的去点。</p>
+      <div class="state-switch" role="radiogroup" aria-label="样例状态">
+        <label class="state-chip"><input type="radio" name="card-state" value="default" checked><span class="chip-body"><svg class="icon icon--sm"><use href="#ic-check-circle"></use></svg>默认</span></label>
+        <label class="state-chip"><input type="radio" name="card-state" value="hover"><span class="chip-body"><svg class="icon icon--sm"><use href="#ic-arrow-left-right"></use></svg>悬停</span></label>
+        <label class="state-chip"><input type="radio" name="card-state" value="pressed"><span class="chip-body"><svg class="icon icon--sm"><use href="#ic-layers"></use></svg>按下</span></label>
+        <label class="state-chip"><input type="radio" name="card-state" value="focus"><span class="chip-body"><svg class="icon icon--sm"><use href="#ic-check"></use></svg>焦点可见</span></label>
+        <label class="state-chip"><input type="radio" name="card-state" value="disabled"><span class="chip-body"><svg class="icon icon--sm"><use href="#ic-clipboard"></use></svg>禁用</span></label>
+        <label class="state-chip"><input type="radio" name="card-state" value="loading"><span class="chip-body"><svg class="icon icon--sm"><use href="#ic-refresh"></use></svg>加载</span></label>
+        <label class="state-chip"><input type="radio" name="card-state" value="empty"><span class="chip-body"><svg class="icon icon--sm"><use href="#ic-inbox"></use></svg>空态</span></label>
+        <label class="state-chip"><input type="radio" name="card-state" value="error"><span class="chip-body"><svg class="icon icon--sm"><use href="#ic-alert-triangle"></use></svg>错态</span></label>
+      </div>
+
+      <div class="check-list" id="check-list">
+        <div class="check-row"><span class="check-name">默认</span><span class="check-note">首屏即评估卡：计数格在卡头，分歧行在正文，底栏只有一个主操作「确认」。</span></div>
+        <div class="check-row"><span class="check-name">悬停</span><span class="check-note">分歧行底色转浅主色底，主按钮转深主色；悬停不换行、不跳位。</span></div>
+        <div class="check-row"><span class="check-name">按下</span><span class="check-note">主按钮下移 1px、阴影收紧；按下有反馈，整卡不位移。</span></div>
+        <div class="check-row"><span class="check-name">焦点可见</span><span class="check-note">主按钮出现 2px 主色焦点环，键盘 Tab 能看见焦点位置。</span></div>
+        <div class="check-row"><span class="check-name">禁用</span><span class="check-note">按钮灰化不可点、分歧行降不透明度：没有回执号前不允许写回。</span></div>
+        <div class="check-row"><span class="check-name">加载</span><span class="check-note">正文换骨架，底栏按钮禁用并写明正在做什么；超过 400ms 有反馈。</span></div>
+        <div class="check-row"><span class="check-name">空态</span><span class="check-note">本批未取到可对拍的检查：给下一步动作，不给一张空白页。</span></div>
+        <div class="check-row"><span class="check-name">错态</span><span class="check-note">PACS 检索失败：错误码与处置建议同时出现，并写明已取到的部分结论如何处理。</span></div>
+      </div>
+    </section>
+
+    <section class="stage" id="stage" data-state="default">
+      <div class="card-host" id="card"></div>
+      <p class="state-note" id="state-note"></p>
+      <p class="action-hint" id="action-hint" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" id="payload-panel">
+      <h2 class="panel-title">真实卡片 payload</h2>
+      <p class="panel-desc">由产品 payload 构造器从 tests/samples 真实跑出的结论生成（评估卡 / 指令卡 / 日报卡 / 告警卡），内部检查号 EXAM-*，不含患者可识别明细。切换下列变体可核对对应 payload。</p>
+      <div class="state-switch" role="radiogroup" aria-label="卡片变体">
+        <label class="state-chip"><input type="radio" name="card-variant" value="assessment" checked><span class="chip-body"><svg class="icon icon--sm"><use href="#ic-layers"></use></svg>评估卡</span></label>
+        <label class="state-chip"><input type="radio" name="card-variant" value="instruction"><span class="chip-body"><svg class="icon icon--sm"><use href="#ic-check-circle"></use></svg>指令卡</span></label>
+        <label class="state-chip"><input type="radio" name="card-variant" value="daily"><span class="chip-body"><svg class="icon icon--sm"><use href="#ic-file-text"></use></svg>日报卡</span></label>
+        <label class="state-chip"><input type="radio" name="card-variant" value="alert"><span class="chip-body"><svg class="icon icon--sm"><use href="#ic-alert-triangle"></use></svg>告警卡</span></label>
+      </div>
+      <pre class="payload" id="payload-json"></pre>
+    </section>
+
+  </main>
+</div>
+
+<!-- 样例 payload：字段结构与正式卡片 payload 一致；数据取自竖切产物 out/verdicts.csv 与 out/pending-review.csv -->
+<script type="application/json" id="sample-payload">
+{"msg_type":"interactive","card":{"header":{"template":"neutral","title":{"tag":"plain_text","content":"影像 AI 一致性评估（草稿，待人工确认）"},"subtitle":{"tag":"plain_text","content":"批次号 demo · 模型 CT 肺结节 AI v3.2"}},"elements":[{"tag":"column_set","columns":[{"tag":"column","elements":[{"tag":"markdown","content":"**一致**\n3","icon":"ic-check-circle","verdict_class":"v-consistent"}]},{"tag":"column","elements":[{"tag":"markdown","content":"**部分一致**\n1","icon":"ic-alert-circle","verdict_class":"v-partial"}]},{"tag":"column","elements":[{"tag":"markdown","content":"**不一致**\n0","icon":"ic-x-circle","verdict_class":"v-inconsistent"}]},{"tag":"column","elements":[{"tag":"markdown","content":"**需人工判定**\n1","icon":"ic-clipboard","verdict_class":"v-manual"}]},{"tag":"column","elements":[{"tag":"markdown","content":"**单列**\n1","icon":"ic-arrow-left-right","verdict_class":"v-unlisted"}]}]},{"tag":"div","text":{"tag":"markdown","content":"【部分一致】检查 EXAM-0002 · 差异字段：尺寸\nAI 说什么：EXAM-0002,v3.2,<EXAMPLE_LOT>,右肺下叶,13.6,mm,1（vendor-ai-annotations-GB18030.csv 第 5 行）\n报告写什么：右肺下叶见结节影，最大径约 12mm（report-findings.txt 第 6 行）\n依据：DIMENSION_MISMATCH"},"verdict_class":"v-partial","icon":"ic-alert-circle"},{"tag":"div","text":{"tag":"markdown","content":"【需人工判定】检查 EXAM-0005 · 差异字段：部位\nAI 说什么：\n报告写什么：左肺下叶见磨玻璃结节影，最大径约 5mm。（report-findings.txt 第 12 行）\n依据：AI_ANNOTATION_ABSENT"},"verdict_class":"v-manual","icon":"ic-clipboard"},{"tag":"div","text":{"tag":"markdown","content":"【单列-报告未提及】检查 EXAM-0004 · 差异字段：无直接差异\nAI 说什么：EXAM-0004,v3.2,<EXAMPLE_LOT>,右肺中叶,5.0,mm,1（vendor-ai-annotations-GB18030.csv 第 8 行）\n报告写什么：\n依据：REPORT_NOT_MENTIONED"},"verdict_class":"v-unlisted","icon":"ic-arrow-left-right"},{"tag":"action","actions":[{"tag":"button","text":"确认","value":"CONFIRM|V-2|EXAM-0002","action_type":"CONFIRM","exam_no":"EXAM-0002"},{"tag":"button","text":"改判","value":"AMEND|V-2|EXAM-0002","action_type":"AMEND","exam_no":"EXAM-0002"},{"tag":"button","text":"确认","value":"CONFIRM|V-5|EXAM-0005","action_type":"CONFIRM","exam_no":"EXAM-0005"},{"tag":"button","text":"改判","value":"AMEND|V-5|EXAM-0005","action_type":"AMEND","exam_no":"EXAM-0005"},{"tag":"button","text":"确认","value":"CONFIRM|V-6|EXAM-0004","action_type":"CONFIRM","exam_no":"EXAM-0004"},{"tag":"button","text":"改判","value":"AMEND|V-6|EXAM-0004","action_type":"AMEND","exam_no":"EXAM-0004"},{"tag":"button","text":"确认本批一致项","value":"BATCH_CONFIRM|demo|","action_type":"BATCH_CONFIRM"},{"tag":"button","text":"下载评估表","value":"DOWNLOAD|demo|","action_type":"DOWNLOAD"}]}]},"content":{"batch_id":"demo","model_name":"CT 肺结节 AI","model_version":"v3.2","planned_exams":120,"verdict_rows":6,"draft":true,"rejected":0,"total_discrepancies":3,"notice":"","counts":[{"key":"consistent","label":"一致","value":3,"icon":"ic-check-circle","verdict_class":"v-consistent"},{"key":"partial","label":"部分一致","value":1,"icon":"ic-alert-circle","verdict_class":"v-partial"},{"key":"inconsistent","label":"不一致","value":0,"icon":"ic-x-circle","verdict_class":"v-inconsistent"},{"key":"manual","label":"需人工判定","value":1,"icon":"ic-clipboard","verdict_class":"v-manual"},{"key":"unlisted","label":"单列","value":1,"icon":"ic-arrow-left-right","verdict_class":"v-unlisted"}],"discrepancies":[{"verdict_id":"V-2","exam_no":"EXAM-0002","verdict":"部分一致","verdict_class":"v-partial","icon":"ic-alert-circle","diff_fields":["尺寸"],"ai_evidence":"EXAM-0002,v3.2,<EXAMPLE_LOT>,右肺下叶,13.6,mm,1","ai_source":"vendor-ai-annotations-GB18030.csv","ai_line":5,"report_evidence":"右肺下叶见结节影，最大径约 12mm","report_source":"report-findings.txt","report_line":6,"reason_code":"DIMENSION_MISMATCH"},{"verdict_id":"V-5","exam_no":"EXAM-0005","verdict":"需人工判定","verdict_class":"v-manual","icon":"ic-clipboard","diff_fields":["部位"],"ai_evidence":"","ai_source":null,"report_evidence":"左肺下叶见磨玻璃结节影，最大径约 5mm。","report_source":"report-findings.txt","report_line":12,"reason_code":"AI_ANNOTATION_ABSENT"},{"verdict_id":"V-6","exam_no":"EXAM-0004","verdict":"单列-报告未提及","verdict_class":"v-unlisted","icon":"ic-arrow-left-right","diff_fields":[],"ai_evidence":"EXAM-0004,v3.2,<EXAMPLE_LOT>,右肺中叶,5.0,mm,1","ai_source":"vendor-ai-annotations-GB18030.csv","ai_line":8,"report_evidence":"","report_source":null,"reason_code":"REPORT_NOT_MENTIONED"}],"buttons":[{"label":"确认","value":"CONFIRM|V-2|EXAM-0002","kind":"CONFIRM","verdict_id":"V-2","exam_no":"EXAM-0002"},{"label":"改判","value":"AMEND|V-2|EXAM-0002","kind":"AMEND","verdict_id":"V-2","exam_no":"EXAM-0002"},{"label":"确认","value":"CONFIRM|V-5|EXAM-0005","kind":"CONFIRM","verdict_id":"V-5","exam_no":"EXAM-0005"},{"label":"改判","value":"AMEND|V-5|EXAM-0005","kind":"AMEND","verdict_id":"V-5","exam_no":"EXAM-0005"},{"label":"确认","value":"CONFIRM|V-6|EXAM-0004","kind":"CONFIRM","verdict_id":"V-6","exam_no":"EXAM-0004"},{"label":"改判","value":"AMEND|V-6|EXAM-0004","kind":"AMEND","verdict_id":"V-6","exam_no":"EXAM-0004"},{"label":"确认本批一致项","value":"BATCH_CONFIRM|demo|","kind":"BATCH_CONFIRM"},{"label":"下载评估表","value":"DOWNLOAD|demo|","kind":"DOWNLOAD"}]}}
+</script>
+
+<script src="payloads.js"></script>
+<script src="preview.js"></script>
+</body>
+</html>

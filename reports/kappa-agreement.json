@@ -1,0 +1,68 @@
+{
+  "labels" : [ "CONSISTENT", "PARTIAL", "NEEDS_REVIEW", "LISTED_SEPARATELY" ],
+  "total" : 60,
+  "agreements" : 55,
+  "disagreements" : 5,
+  "observed_agreement" : 0.916667,
+  "expected_agreement" : 0.359444,
+  "kappa" : 0.869905,
+  "primary_counts" : {
+    "CONSISTENT" : 30,
+    "NEEDS_REVIEW" : 18,
+    "LISTED_SEPARATELY" : 4,
+    "PARTIAL" : 8
+  },
+  "secondary_counts" : {
+    "CONSISTENT" : 30,
+    "NEEDS_REVIEW" : 17,
+    "LISTED_SEPARATELY" : 4,
+    "PARTIAL" : 9
+  },
+  "confusion_primary_rows_secondary_cols" : [ [ 28, 1, 1, 0 ], [ 1, 7, 0, 0 ], [ 1, 1, 16, 0 ], [ 0, 0, 0, 4 ] ],
+  "disagreement_items" : [ {
+    "case_id" : "G-002",
+    "primary_verdict" : "CONSISTENT",
+    "primary_basis" : "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+    "secondary_verdict" : "PARTIAL",
+    "secondary_basis" : "第二标关注 12.0mm 与 11.5mm 的测量可重复性，建议人工复核",
+    "adjudicated_verdict" : "CONSISTENT",
+    "adjudicator" : "医务部",
+    "adjudicated_at" : "2026-12-18"
+  }, {
+    "case_id" : "G-015",
+    "primary_verdict" : "CONSISTENT",
+    "primary_basis" : "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+    "secondary_verdict" : "NEEDS_REVIEW",
+    "secondary_basis" : "第二标认为左上肺与左肺上叶需确认是否同一解剖分区",
+    "adjudicated_verdict" : "CONSISTENT",
+    "adjudicator" : "医务部",
+    "adjudicated_at" : "2026-12-18"
+  }, {
+    "case_id" : "G-047",
+    "primary_verdict" : "PARTIAL",
+    "primary_basis" : "R5 部位同义归一到同一编码（一致）；R6 尺寸差 7.0mm 远超容差 1mm——尺寸维度不一致，整体部分一致；容差口径参照 YY/T 1858—2022 Δ 思路（经验推断）",
+    "secondary_verdict" : "CONSISTENT",
+    "secondary_basis" : "第二标认为 8mm 与 15mm 可能为不同测量口径，暂不判不一致",
+    "adjudicated_verdict" : "PARTIAL",
+    "adjudicator" : "医务部",
+    "adjudicated_at" : "2026-12-18"
+  }, {
+    "case_id" : "G-055",
+    "primary_verdict" : "NEEDS_REVIEW",
+    "primary_basis" : "R5 报告写「右下肺背段」未命中部位同义词表，与 AI「右肺下叶」是否同一位置需临床裁决；DICOM PS3.16 解剖编码无法归一 → R11 需人工判定，不产生伪一致",
+    "secondary_verdict" : "PARTIAL",
+    "secondary_basis" : "第二标认为部位存疑但尺寸与数量一致，倾向部分一致",
+    "adjudicated_verdict" : "NEEDS_REVIEW",
+    "adjudicator" : "医务部",
+    "adjudicated_at" : "2026-12-18"
+  }, {
+    "case_id" : "G-058",
+    "primary_verdict" : "NEEDS_REVIEW",
+    "primary_basis" : "R6 本批尺寸容差未显式配置（经验推断项不得用默认值糊过去）——按 spec 判拒判 TOLERANCE_NOT_CONFIGURED，不出一致也不出不一致；R11 需人工补齐阈值",
+    "secondary_verdict" : "CONSISTENT",
+    "secondary_basis" : "第二标误用了默认 1mm 容差，认为尺寸差在容差内",
+    "adjudicated_verdict" : "NEEDS_REVIEW",
+    "adjudicator" : "医务部",
+    "adjudicated_at" : "2026-12-18"
+  } ]
+}

@@ -1,0 +1,45 @@
+{
+  "case_set" : "gold",
+  "total" : 60,
+  "negative" : 30,
+  "matrix" : {
+    "CONSISTENT" : {
+      "CONSISTENT" : 30,
+      "INCONSISTENT" : 0,
+      "REJECT" : 0,
+      "REVIEW" : 0
+    },
+    "INCONSISTENT" : {
+      "CONSISTENT" : 0,
+      "INCONSISTENT" : 8,
+      "REJECT" : 0,
+      "REVIEW" : 0
+    },
+    "REJECT" : {
+      "CONSISTENT" : 0,
+      "INCONSISTENT" : 0,
+      "REJECT" : 4,
+      "REVIEW" : 0
+    },
+    "REVIEW" : {
+      "CONSISTENT" : 0,
+      "INCONSISTENT" : 0,
+      "REJECT" : 0,
+      "REVIEW" : 18
+    }
+  },
+  "tp" : 30,
+  "fp" : 0,
+  "fn" : 0,
+  "tn" : 8,
+  "precision" : 1.0,
+  "recall" : 1.0,
+  "reject_rate" : 1.0,
+  "threshold" : {
+    "precision" : 0.9,
+    "reject_rate" : 0.9,
+    "recall" : 0.85
+  },
+  "passed" : true,
+  "definitions" : [ "阳性=期望一致(CONSISTENT)；阴性=期望不一致(PARTIAL/INCONSISTENT)", "precision=TP/(TP+FP)", "recall=TP/(TP+FN)", "拒判率=该拒判且拒对数/期望拒判或需人工判定数", "LISTED_SEPARATELY 归拒判类，不进不一致" ]
+}

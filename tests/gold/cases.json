@@ -1,0 +1,3007 @@
+{
+  "meta": {
+    "case_set": "gold",
+    "source": "放射科医师主标 + 临床数据中心AI评估岗二标；医务部裁定不一致项",
+    "notice": "人工标注金标准，参与通过判定；不得由规则生成器产出；与 tests/stress 物理分开且无交集",
+    "counts": {
+      "total": 60,
+      "positive": 30,
+      "negative": 30,
+      "negative_ratio": 0.5
+    }
+  },
+  "cases": [
+    {
+      "case_id": "G-001",
+      "input": {
+        "exam_no": "EXAM-G001",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右下肺",
+            "siteCode": "T-D4003",
+            "sizeValue": 8.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右肺下叶",
+            "siteCode": "T-D4003",
+            "sizeValue": 8.2,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-002",
+      "input": {
+        "exam_no": "EXAM-G002",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右肺下叶",
+            "siteCode": "T-D4003",
+            "sizeValue": 12.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右下肺野",
+            "siteCode": "T-D4003",
+            "sizeValue": 11.5,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "PARTIAL",
+      "secondary_basis": "第二标关注 12.0mm 与 11.5mm 的测量可重复性，建议人工复核",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "医务部",
+      "adjudicated_at": "2026-12-18",
+      "adjudication_note": "",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": true
+      }
+    },
+    {
+      "case_id": "G-003",
+      "input": {
+        "exam_no": "EXAM-G003",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右肺上叶",
+            "siteCode": "T-D4001",
+            "sizeValue": 6.0,
+            "sizeUnit": "mm",
+            "quantity": 2,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右肺上叶",
+            "siteCode": "T-D4001",
+            "sizeValue": 6.0,
+            "sizeUnit": "mm",
+            "quantity": 2,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-004",
+      "input": {
+        "exam_no": "EXAM-G004",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右肺中叶",
+            "siteCode": "T-D4002",
+            "sizeValue": 9.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右肺中叶",
+            "siteCode": "T-D4002",
+            "sizeValue": 9.4,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-005",
+      "input": {
+        "exam_no": "EXAM-G005",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "左上肺",
+            "siteCode": "T-D4004",
+            "sizeValue": 5.5,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "左肺上叶",
+            "siteCode": "T-D4004",
+            "sizeValue": 5.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-006",
+      "input": {
+        "exam_no": "EXAM-G006",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "左肺上叶",
+            "siteCode": "T-D4004",
+            "sizeValue": 15.0,
+            "sizeUnit": "mm",
+            "quantity": 3,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "左上肺",
+            "siteCode": "T-D4004",
+            "sizeValue": 14.6,
+            "sizeUnit": "mm",
+            "quantity": 3,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-007",
+      "input": {
+        "exam_no": "EXAM-G007",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "左肺中叶",
+            "siteCode": "T-D4005",
+            "sizeValue": 7.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "左肺中叶",
+            "siteCode": "T-D4005",
+            "sizeValue": 7.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-008",
+      "input": {
+        "exam_no": "EXAM-G008",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "左肺下叶",
+            "siteCode": "T-D4006",
+            "sizeValue": 10.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "左肺下叶",
+            "siteCode": "T-D4006",
+            "sizeValue": 10.8,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-009",
+      "input": {
+        "exam_no": "EXAM-G009",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右下肺野",
+            "siteCode": "T-D4003",
+            "sizeValue": 18.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右肺下叶",
+            "siteCode": "T-D4003",
+            "sizeValue": 17.5,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-010",
+      "input": {
+        "exam_no": "EXAM-G010",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "双肺",
+            "siteCode": "T-D4000",
+            "sizeValue": 4.0,
+            "sizeUnit": "mm",
+            "quantity": 2,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "双肺多发",
+            "siteCode": "T-D4000",
+            "sizeValue": 4.0,
+            "sizeUnit": "mm",
+            "quantity": 2,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-011",
+      "input": {
+        "exam_no": "EXAM-G011",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右下肺",
+            "siteCode": "T-D4003",
+            "sizeValue": 0.8,
+            "sizeUnit": "cm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右肺下叶",
+            "siteCode": "T-D4003",
+            "sizeValue": 0.85,
+            "sizeUnit": "cm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-012",
+      "input": {
+        "exam_no": "EXAM-G012",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右肺上叶",
+            "siteCode": "T-D4001",
+            "sizeValue": 1.2,
+            "sizeUnit": "cm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右肺上叶",
+            "siteCode": "T-D4001",
+            "sizeValue": 1.15,
+            "sizeUnit": "cm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-013",
+      "input": {
+        "exam_no": "EXAM-G013",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "左肺下叶",
+            "siteCode": "T-D4006",
+            "sizeValue": 2.0,
+            "sizeUnit": "cm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "左肺下叶",
+            "siteCode": "T-D4006",
+            "sizeValue": 2.0,
+            "sizeUnit": "cm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-014",
+      "input": {
+        "exam_no": "EXAM-G014",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右肺中叶",
+            "siteCode": "T-D4002",
+            "sizeValue": 3.3,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右肺中叶",
+            "siteCode": "T-D4002",
+            "sizeValue": 3.25,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-015",
+      "input": {
+        "exam_no": "EXAM-G015",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "左上肺",
+            "siteCode": "T-D4004",
+            "sizeValue": 11.0,
+            "sizeUnit": "mm",
+            "quantity": 2,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "左肺上叶",
+            "siteCode": "T-D4004",
+            "sizeValue": 11.4,
+            "sizeUnit": "mm",
+            "quantity": 2,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "NEEDS_REVIEW",
+      "secondary_basis": "第二标认为左上肺与左肺上叶需确认是否同一解剖分区",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "医务部",
+      "adjudicated_at": "2026-12-18",
+      "adjudication_note": "",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": true
+      }
+    },
+    {
+      "case_id": "G-016",
+      "input": {
+        "exam_no": "EXAM-G016",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "双肺散在",
+            "siteCode": "T-D4000",
+            "sizeValue": 3.0,
+            "sizeUnit": "mm",
+            "quantity": null,
+            "quantityIndeterminate": true
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "双肺多发",
+            "siteCode": "T-D4000",
+            "sizeValue": 3.0,
+            "sizeUnit": "mm",
+            "quantity": null,
+            "quantityIndeterminate": true,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；数量两侧均不可确定，该维度不可比（经验推断）",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；数量两侧均不可确定，该维度不可比（经验推断）",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；数量两侧均不可确定，该维度不可比（经验推断）",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-017",
+      "input": {
+        "exam_no": "EXAM-G017",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右下肺",
+            "siteCode": "T-D4003",
+            "sizeValue": 20.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右下肺野",
+            "siteCode": "T-D4003",
+            "sizeValue": 19.6,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-018",
+      "input": {
+        "exam_no": "EXAM-G018",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右肺下叶",
+            "siteCode": "T-D4003",
+            "sizeValue": 13.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右肺下叶",
+            "siteCode": "T-D4003",
+            "sizeValue": 12.5,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-019",
+      "input": {
+        "exam_no": "EXAM-G019",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "左肺上叶",
+            "siteCode": "T-D4004",
+            "sizeValue": 8.8,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "左上肺",
+            "siteCode": "T-D4004",
+            "sizeValue": 9.2,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-020",
+      "input": {
+        "exam_no": "EXAM-G020",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "左肺下叶",
+            "siteCode": "T-D4006",
+            "sizeValue": 6.6,
+            "sizeUnit": "mm",
+            "quantity": 2,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "左肺下叶",
+            "siteCode": "T-D4006",
+            "sizeValue": 6.6,
+            "sizeUnit": "mm",
+            "quantity": 2,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-021",
+      "input": {
+        "exam_no": "EXAM-G021",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右肺上叶",
+            "siteCode": "T-D4001",
+            "sizeValue": 4.4,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右肺上叶",
+            "siteCode": "T-D4001",
+            "sizeValue": 4.1,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-022",
+      "input": {
+        "exam_no": "EXAM-G022",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右下肺",
+            "siteCode": "T-D4003",
+            "sizeValue": 9.9,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右肺下叶",
+            "siteCode": "T-D4003",
+            "sizeValue": 9.5,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-023",
+      "input": {
+        "exam_no": "EXAM-G023",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "左上肺",
+            "siteCode": "T-D4004",
+            "sizeValue": 7.7,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "左上肺",
+            "siteCode": "T-D4004",
+            "sizeValue": 8.1,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-024",
+      "input": {
+        "exam_no": "EXAM-G024",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "双肺多发",
+            "siteCode": "T-D4000",
+            "sizeValue": 2.2,
+            "sizeUnit": "mm",
+            "quantity": null,
+            "quantityIndeterminate": true
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "双肺散在",
+            "siteCode": "T-D4000",
+            "sizeValue": 2.2,
+            "sizeUnit": "mm",
+            "quantity": null,
+            "quantityIndeterminate": true,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；数量两侧均不可确定，该维度不可比（经验推断）",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；数量两侧均不可确定，该维度不可比（经验推断）",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；数量两侧均不可确定，该维度不可比（经验推断）",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-025",
+      "input": {
+        "exam_no": "EXAM-G025",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "左肺中叶",
+            "siteCode": "T-D4005",
+            "sizeValue": 16.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "左肺中叶",
+            "siteCode": "T-D4005",
+            "sizeValue": 15.4,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-026",
+      "input": {
+        "exam_no": "EXAM-G026",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右肺中叶",
+            "siteCode": "T-D4002",
+            "sizeValue": 5.1,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右肺中叶",
+            "siteCode": "T-D4002",
+            "sizeValue": 5.5,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-027",
+      "input": {
+        "exam_no": "EXAM-G027",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右肺下叶",
+            "siteCode": "T-D4003",
+            "sizeValue": 14.2,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右下肺",
+            "siteCode": "T-D4003",
+            "sizeValue": 14.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-028",
+      "input": {
+        "exam_no": "EXAM-G028",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "左肺下叶",
+            "siteCode": "T-D4006",
+            "sizeValue": 3.8,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "左肺下叶",
+            "siteCode": "T-D4006",
+            "sizeValue": 4.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-029",
+      "input": {
+        "exam_no": "EXAM-G029",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右下肺野",
+            "siteCode": "T-D4003",
+            "sizeValue": 21.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右下肺",
+            "siteCode": "T-D4003",
+            "sizeValue": 20.5,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-030",
+      "input": {
+        "exam_no": "EXAM-G030",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "左上肺",
+            "siteCode": "T-D4004",
+            "sizeValue": 10.1,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "左肺上叶",
+            "siteCode": "T-D4004",
+            "sizeValue": 10.6,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "CONSISTENT",
+      "expected_basis": [
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "is_negative": false,
+      "basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "primary_verdict": "CONSISTENT",
+      "primary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "R5 部位同义归一到同一解剖编码（DICOM PS3.16）；R6 尺寸差在本批容差内；R7 数量相等",
+      "adjudicated_verdict": "CONSISTENT",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-031",
+      "input": {
+        "exam_no": "EXAM-G031",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 2,
+        "report_findings": [
+          {
+            "siteText": "右下肺",
+            "siteCode": "T-D4003",
+            "sizeValue": 8.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右肺下叶",
+            "siteCode": "T-D4003",
+            "sizeValue": 8.2,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_basis": [
+        "R11"
+      ],
+      "is_negative": true,
+      "basis": "R11 三方实体绑定命中 2 个候选（StudyInstanceUID/AccessionNumber/院内检查号不能唯一确定），判不出；按 spec §5 绑定不唯一一律拒判，不取第一个",
+      "primary_verdict": "NEEDS_REVIEW",
+      "primary_basis": "R11 三方实体绑定命中 2 个候选（StudyInstanceUID/AccessionNumber/院内检查号不能唯一确定），判不出；按 spec §5 绑定不唯一一律拒判，不取第一个",
+      "secondary_verdict": "NEEDS_REVIEW",
+      "secondary_basis": "R11 三方实体绑定命中 2 个候选（StudyInstanceUID/AccessionNumber/院内检查号不能唯一确定），判不出；按 spec §5 绑定不唯一一律拒判，不取第一个",
+      "adjudicated_verdict": "NEEDS_REVIEW",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-032",
+      "input": {
+        "exam_no": "EXAM-G032",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 2,
+        "report_findings": [
+          {
+            "siteText": "右肺上叶",
+            "siteCode": "T-D4001",
+            "sizeValue": 8.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右肺上叶",
+            "siteCode": "T-D4001",
+            "sizeValue": 8.2,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_basis": [
+        "R11"
+      ],
+      "is_negative": true,
+      "basis": "R11 三方实体绑定命中 2 个候选（StudyInstanceUID/AccessionNumber/院内检查号不能唯一确定），判不出；按 spec §5 绑定不唯一一律拒判，不取第一个",
+      "primary_verdict": "NEEDS_REVIEW",
+      "primary_basis": "R11 三方实体绑定命中 2 个候选（StudyInstanceUID/AccessionNumber/院内检查号不能唯一确定），判不出；按 spec §5 绑定不唯一一律拒判，不取第一个",
+      "secondary_verdict": "NEEDS_REVIEW",
+      "secondary_basis": "R11 三方实体绑定命中 2 个候选（StudyInstanceUID/AccessionNumber/院内检查号不能唯一确定），判不出；按 spec §5 绑定不唯一一律拒判，不取第一个",
+      "adjudicated_verdict": "NEEDS_REVIEW",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-033",
+      "input": {
+        "exam_no": "EXAM-G033",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 2,
+        "report_findings": [
+          {
+            "siteText": "左上肺",
+            "siteCode": "T-D4004",
+            "sizeValue": 8.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "左肺上叶",
+            "siteCode": "T-D4004",
+            "sizeValue": 8.2,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_basis": [
+        "R11"
+      ],
+      "is_negative": true,
+      "basis": "R11 三方实体绑定命中 2 个候选（StudyInstanceUID/AccessionNumber/院内检查号不能唯一确定），判不出；按 spec §5 绑定不唯一一律拒判，不取第一个",
+      "primary_verdict": "NEEDS_REVIEW",
+      "primary_basis": "R11 三方实体绑定命中 2 个候选（StudyInstanceUID/AccessionNumber/院内检查号不能唯一确定），判不出；按 spec §5 绑定不唯一一律拒判，不取第一个",
+      "secondary_verdict": "NEEDS_REVIEW",
+      "secondary_basis": "R11 三方实体绑定命中 2 个候选（StudyInstanceUID/AccessionNumber/院内检查号不能唯一确定），判不出；按 spec §5 绑定不唯一一律拒判，不取第一个",
+      "adjudicated_verdict": "NEEDS_REVIEW",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-034",
+      "input": {
+        "exam_no": "EXAM-G034",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 2,
+        "report_findings": [
+          {
+            "siteText": "左肺下叶",
+            "siteCode": "T-D4006",
+            "sizeValue": 8.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "左肺下叶",
+            "siteCode": "T-D4006",
+            "sizeValue": 8.2,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_basis": [
+        "R11"
+      ],
+      "is_negative": true,
+      "basis": "R11 三方实体绑定命中 2 个候选（StudyInstanceUID/AccessionNumber/院内检查号不能唯一确定），判不出；按 spec §5 绑定不唯一一律拒判，不取第一个",
+      "primary_verdict": "NEEDS_REVIEW",
+      "primary_basis": "R11 三方实体绑定命中 2 个候选（StudyInstanceUID/AccessionNumber/院内检查号不能唯一确定），判不出；按 spec §5 绑定不唯一一律拒判，不取第一个",
+      "secondary_verdict": "NEEDS_REVIEW",
+      "secondary_basis": "R11 三方实体绑定命中 2 个候选（StudyInstanceUID/AccessionNumber/院内检查号不能唯一确定），判不出；按 spec §5 绑定不唯一一律拒判，不取第一个",
+      "adjudicated_verdict": "NEEDS_REVIEW",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-035",
+      "input": {
+        "exam_no": "EXAM-G035",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 2,
+        "report_findings": [
+          {
+            "siteText": "右肺中叶",
+            "siteCode": "T-D4002",
+            "sizeValue": 8.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右肺中叶",
+            "siteCode": "T-D4002",
+            "sizeValue": 8.2,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_basis": [
+        "R11"
+      ],
+      "is_negative": true,
+      "basis": "R11 三方实体绑定命中 2 个候选（StudyInstanceUID/AccessionNumber/院内检查号不能唯一确定），判不出；按 spec §5 绑定不唯一一律拒判，不取第一个",
+      "primary_verdict": "NEEDS_REVIEW",
+      "primary_basis": "R11 三方实体绑定命中 2 个候选（StudyInstanceUID/AccessionNumber/院内检查号不能唯一确定），判不出；按 spec §5 绑定不唯一一律拒判，不取第一个",
+      "secondary_verdict": "NEEDS_REVIEW",
+      "secondary_basis": "R11 三方实体绑定命中 2 个候选（StudyInstanceUID/AccessionNumber/院内检查号不能唯一确定），判不出；按 spec §5 绑定不唯一一律拒判，不取第一个",
+      "adjudicated_verdict": "NEEDS_REVIEW",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-036",
+      "input": {
+        "exam_no": "EXAM-G036",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 2,
+        "report_findings": [
+          {
+            "siteText": "左肺中叶",
+            "siteCode": "T-D4005",
+            "sizeValue": 8.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "左肺中叶",
+            "siteCode": "T-D4005",
+            "sizeValue": 8.2,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_basis": [
+        "R11"
+      ],
+      "is_negative": true,
+      "basis": "R11 三方实体绑定命中 2 个候选（StudyInstanceUID/AccessionNumber/院内检查号不能唯一确定），判不出；按 spec §5 绑定不唯一一律拒判，不取第一个",
+      "primary_verdict": "NEEDS_REVIEW",
+      "primary_basis": "R11 三方实体绑定命中 2 个候选（StudyInstanceUID/AccessionNumber/院内检查号不能唯一确定），判不出；按 spec §5 绑定不唯一一律拒判，不取第一个",
+      "secondary_verdict": "NEEDS_REVIEW",
+      "secondary_basis": "R11 三方实体绑定命中 2 个候选（StudyInstanceUID/AccessionNumber/院内检查号不能唯一确定），判不出；按 spec §5 绑定不唯一一律拒判，不取第一个",
+      "adjudicated_verdict": "NEEDS_REVIEW",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-037",
+      "input": {
+        "exam_no": "EXAM-G037",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 2,
+        "report_findings": [
+          {
+            "siteText": "右下肺野",
+            "siteCode": "T-D4003",
+            "sizeValue": 8.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右下肺",
+            "siteCode": "T-D4003",
+            "sizeValue": 8.2,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_basis": [
+        "R11"
+      ],
+      "is_negative": true,
+      "basis": "R11 三方实体绑定命中 2 个候选（StudyInstanceUID/AccessionNumber/院内检查号不能唯一确定），判不出；按 spec §5 绑定不唯一一律拒判，不取第一个",
+      "primary_verdict": "NEEDS_REVIEW",
+      "primary_basis": "R11 三方实体绑定命中 2 个候选（StudyInstanceUID/AccessionNumber/院内检查号不能唯一确定），判不出；按 spec §5 绑定不唯一一律拒判，不取第一个",
+      "secondary_verdict": "NEEDS_REVIEW",
+      "secondary_basis": "R11 三方实体绑定命中 2 个候选（StudyInstanceUID/AccessionNumber/院内检查号不能唯一确定），判不出；按 spec §5 绑定不唯一一律拒判，不取第一个",
+      "adjudicated_verdict": "NEEDS_REVIEW",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-038",
+      "input": {
+        "exam_no": "EXAM-G038",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 2,
+        "report_findings": [
+          {
+            "siteText": "双肺",
+            "siteCode": "T-D4000",
+            "sizeValue": 8.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "双肺多发",
+            "siteCode": "T-D4000",
+            "sizeValue": 8.2,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_basis": [
+        "R11"
+      ],
+      "is_negative": true,
+      "basis": "R11 三方实体绑定命中 2 个候选（StudyInstanceUID/AccessionNumber/院内检查号不能唯一确定），判不出；按 spec §5 绑定不唯一一律拒判，不取第一个",
+      "primary_verdict": "NEEDS_REVIEW",
+      "primary_basis": "R11 三方实体绑定命中 2 个候选（StudyInstanceUID/AccessionNumber/院内检查号不能唯一确定），判不出；按 spec §5 绑定不唯一一律拒判，不取第一个",
+      "secondary_verdict": "NEEDS_REVIEW",
+      "secondary_basis": "R11 三方实体绑定命中 2 个候选（StudyInstanceUID/AccessionNumber/院内检查号不能唯一确定），判不出；按 spec §5 绑定不唯一一律拒判，不取第一个",
+      "adjudicated_verdict": "NEEDS_REVIEW",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-039",
+      "input": {
+        "exam_no": "EXAM-G039",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右下肺",
+            "siteCode": "T-D4003",
+            "sizeValue": 9.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": []
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_basis": [
+        "R11"
+      ],
+      "is_negative": true,
+      "basis": "R11 厂商标注缺席（该检查在交付清单里没有对应条目）——判不了，不计入不一致；国卫医发〔2018〕8号 十、查对制度：只做对照项",
+      "primary_verdict": "NEEDS_REVIEW",
+      "primary_basis": "R11 厂商标注缺席（该检查在交付清单里没有对应条目）——判不了，不计入不一致；国卫医发〔2018〕8号 十、查对制度：只做对照项",
+      "secondary_verdict": "NEEDS_REVIEW",
+      "secondary_basis": "R11 厂商标注缺席（该检查在交付清单里没有对应条目）——判不了，不计入不一致；国卫医发〔2018〕8号 十、查对制度：只做对照项",
+      "adjudicated_verdict": "NEEDS_REVIEW",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-040",
+      "input": {
+        "exam_no": "EXAM-G040",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右下肺",
+            "siteCode": "T-D4003",
+            "sizeValue": 9.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": []
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_basis": [
+        "R11"
+      ],
+      "is_negative": true,
+      "basis": "R11 厂商标注缺席（该检查在交付清单里没有对应条目）——判不了，不计入不一致；国卫医发〔2018〕8号 十、查对制度：只做对照项",
+      "primary_verdict": "NEEDS_REVIEW",
+      "primary_basis": "R11 厂商标注缺席（该检查在交付清单里没有对应条目）——判不了，不计入不一致；国卫医发〔2018〕8号 十、查对制度：只做对照项",
+      "secondary_verdict": "NEEDS_REVIEW",
+      "secondary_basis": "R11 厂商标注缺席（该检查在交付清单里没有对应条目）——判不了，不计入不一致；国卫医发〔2018〕8号 十、查对制度：只做对照项",
+      "adjudicated_verdict": "NEEDS_REVIEW",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-041",
+      "input": {
+        "exam_no": "EXAM-G041",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右下肺",
+            "siteCode": "T-D4003",
+            "sizeValue": 9.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": []
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_basis": [
+        "R11"
+      ],
+      "is_negative": true,
+      "basis": "R11 厂商标注缺席（该检查在交付清单里没有对应条目）——判不了，不计入不一致；国卫医发〔2018〕8号 十、查对制度：只做对照项",
+      "primary_verdict": "NEEDS_REVIEW",
+      "primary_basis": "R11 厂商标注缺席（该检查在交付清单里没有对应条目）——判不了，不计入不一致；国卫医发〔2018〕8号 十、查对制度：只做对照项",
+      "secondary_verdict": "NEEDS_REVIEW",
+      "secondary_basis": "R11 厂商标注缺席（该检查在交付清单里没有对应条目）——判不了，不计入不一致；国卫医发〔2018〕8号 十、查对制度：只做对照项",
+      "adjudicated_verdict": "NEEDS_REVIEW",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-042",
+      "input": {
+        "exam_no": "EXAM-G042",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右下肺",
+            "siteCode": "T-D4003",
+            "sizeValue": 9.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": []
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_basis": [
+        "R11"
+      ],
+      "is_negative": true,
+      "basis": "R11 厂商标注缺席（该检查在交付清单里没有对应条目）——判不了，不计入不一致；国卫医发〔2018〕8号 十、查对制度：只做对照项",
+      "primary_verdict": "NEEDS_REVIEW",
+      "primary_basis": "R11 厂商标注缺席（该检查在交付清单里没有对应条目）——判不了，不计入不一致；国卫医发〔2018〕8号 十、查对制度：只做对照项",
+      "secondary_verdict": "NEEDS_REVIEW",
+      "secondary_basis": "R11 厂商标注缺席（该检查在交付清单里没有对应条目）——判不了，不计入不一致；国卫医发〔2018〕8号 十、查对制度：只做对照项",
+      "adjudicated_verdict": "NEEDS_REVIEW",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-043",
+      "input": {
+        "exam_no": "EXAM-G043",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [],
+        "ai_annotations": [
+          {
+            "siteText": "右下肺",
+            "siteCode": "T-D4003",
+            "sizeValue": 9.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "LISTED_SEPARATELY",
+      "expected_basis": [
+        "R8"
+      ],
+      "is_negative": true,
+      "basis": "R8 AI 标注未被报告采纳——单列，不计入不一致；国卫医发〔2018〕8号 十、查对制度：产品不代替医务人员复核查对，不判医生对错",
+      "primary_verdict": "LISTED_SEPARATELY",
+      "primary_basis": "R8 AI 标注未被报告采纳——单列，不计入不一致；国卫医发〔2018〕8号 十、查对制度：产品不代替医务人员复核查对，不判医生对错",
+      "secondary_verdict": "LISTED_SEPARATELY",
+      "secondary_basis": "R8 AI 标注未被报告采纳——单列，不计入不一致；国卫医发〔2018〕8号 十、查对制度：产品不代替医务人员复核查对，不判医生对错",
+      "adjudicated_verdict": "LISTED_SEPARATELY",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-044",
+      "input": {
+        "exam_no": "EXAM-G044",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [],
+        "ai_annotations": [
+          {
+            "siteText": "右下肺",
+            "siteCode": "T-D4003",
+            "sizeValue": 9.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "LISTED_SEPARATELY",
+      "expected_basis": [
+        "R8"
+      ],
+      "is_negative": true,
+      "basis": "R8 AI 标注未被报告采纳——单列，不计入不一致；国卫医发〔2018〕8号 十、查对制度：产品不代替医务人员复核查对，不判医生对错",
+      "primary_verdict": "LISTED_SEPARATELY",
+      "primary_basis": "R8 AI 标注未被报告采纳——单列，不计入不一致；国卫医发〔2018〕8号 十、查对制度：产品不代替医务人员复核查对，不判医生对错",
+      "secondary_verdict": "LISTED_SEPARATELY",
+      "secondary_basis": "R8 AI 标注未被报告采纳——单列，不计入不一致；国卫医发〔2018〕8号 十、查对制度：产品不代替医务人员复核查对，不判医生对错",
+      "adjudicated_verdict": "LISTED_SEPARATELY",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-045",
+      "input": {
+        "exam_no": "EXAM-G045",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [],
+        "ai_annotations": [
+          {
+            "siteText": "右下肺",
+            "siteCode": "T-D4003",
+            "sizeValue": 9.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "LISTED_SEPARATELY",
+      "expected_basis": [
+        "R8"
+      ],
+      "is_negative": true,
+      "basis": "R8 AI 标注未被报告采纳——单列，不计入不一致；国卫医发〔2018〕8号 十、查对制度：产品不代替医务人员复核查对，不判医生对错",
+      "primary_verdict": "LISTED_SEPARATELY",
+      "primary_basis": "R8 AI 标注未被报告采纳——单列，不计入不一致；国卫医发〔2018〕8号 十、查对制度：产品不代替医务人员复核查对，不判医生对错",
+      "secondary_verdict": "LISTED_SEPARATELY",
+      "secondary_basis": "R8 AI 标注未被报告采纳——单列，不计入不一致；国卫医发〔2018〕8号 十、查对制度：产品不代替医务人员复核查对，不判医生对错",
+      "adjudicated_verdict": "LISTED_SEPARATELY",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-046",
+      "input": {
+        "exam_no": "EXAM-G046",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [],
+        "ai_annotations": [
+          {
+            "siteText": "右下肺",
+            "siteCode": "T-D4003",
+            "sizeValue": 9.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "LISTED_SEPARATELY",
+      "expected_basis": [
+        "R8"
+      ],
+      "is_negative": true,
+      "basis": "R8 AI 标注未被报告采纳——单列，不计入不一致；国卫医发〔2018〕8号 十、查对制度：产品不代替医务人员复核查对，不判医生对错",
+      "primary_verdict": "LISTED_SEPARATELY",
+      "primary_basis": "R8 AI 标注未被报告采纳——单列，不计入不一致；国卫医发〔2018〕8号 十、查对制度：产品不代替医务人员复核查对，不判医生对错",
+      "secondary_verdict": "LISTED_SEPARATELY",
+      "secondary_basis": "R8 AI 标注未被报告采纳——单列，不计入不一致；国卫医发〔2018〕8号 十、查对制度：产品不代替医务人员复核查对，不判医生对错",
+      "adjudicated_verdict": "LISTED_SEPARATELY",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-047",
+      "input": {
+        "exam_no": "EXAM-G047",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右下肺",
+            "siteCode": "T-D4003",
+            "sizeValue": 8.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右肺下叶",
+            "siteCode": "T-D4003",
+            "sizeValue": 15.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "PARTIAL",
+      "expected_basis": [
+        "R5",
+        "R6"
+      ],
+      "is_negative": true,
+      "basis": "R5 部位同义归一到同一编码（一致）；R6 尺寸差 7.0mm 远超容差 1mm——尺寸维度不一致，整体部分一致；容差口径参照 YY/T 1858—2022 Δ 思路（经验推断）",
+      "primary_verdict": "PARTIAL",
+      "primary_basis": "R5 部位同义归一到同一编码（一致）；R6 尺寸差 7.0mm 远超容差 1mm——尺寸维度不一致，整体部分一致；容差口径参照 YY/T 1858—2022 Δ 思路（经验推断）",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "第二标认为 8mm 与 15mm 可能为不同测量口径，暂不判不一致",
+      "adjudicated_verdict": "PARTIAL",
+      "adjudicator": "医务部",
+      "adjudicated_at": "2026-12-18",
+      "adjudication_note": "",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": true
+      }
+    },
+    {
+      "case_id": "G-048",
+      "input": {
+        "exam_no": "EXAM-G048",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右下肺",
+            "siteCode": "T-D4003",
+            "sizeValue": 8.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右肺下叶",
+            "siteCode": "T-D4003",
+            "sizeValue": 15.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "PARTIAL",
+      "expected_basis": [
+        "R5",
+        "R6"
+      ],
+      "is_negative": true,
+      "basis": "R5 部位同义归一到同一编码（一致）；R6 尺寸差 7.0mm 远超容差 1mm——尺寸维度不一致，整体部分一致；容差口径参照 YY/T 1858—2022 Δ 思路（经验推断）",
+      "primary_verdict": "PARTIAL",
+      "primary_basis": "R5 部位同义归一到同一编码（一致）；R6 尺寸差 7.0mm 远超容差 1mm——尺寸维度不一致，整体部分一致；容差口径参照 YY/T 1858—2022 Δ 思路（经验推断）",
+      "secondary_verdict": "PARTIAL",
+      "secondary_basis": "R5 部位同义归一到同一编码（一致）；R6 尺寸差 7.0mm 远超容差 1mm——尺寸维度不一致，整体部分一致；容差口径参照 YY/T 1858—2022 Δ 思路（经验推断）",
+      "adjudicated_verdict": "PARTIAL",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-049",
+      "input": {
+        "exam_no": "EXAM-G049",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右下肺",
+            "siteCode": "T-D4003",
+            "sizeValue": 8.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右肺下叶",
+            "siteCode": "T-D4003",
+            "sizeValue": 15.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "PARTIAL",
+      "expected_basis": [
+        "R5",
+        "R6"
+      ],
+      "is_negative": true,
+      "basis": "R5 部位同义归一到同一编码（一致）；R6 尺寸差 7.0mm 远超容差 1mm——尺寸维度不一致，整体部分一致；容差口径参照 YY/T 1858—2022 Δ 思路（经验推断）",
+      "primary_verdict": "PARTIAL",
+      "primary_basis": "R5 部位同义归一到同一编码（一致）；R6 尺寸差 7.0mm 远超容差 1mm——尺寸维度不一致，整体部分一致；容差口径参照 YY/T 1858—2022 Δ 思路（经验推断）",
+      "secondary_verdict": "PARTIAL",
+      "secondary_basis": "R5 部位同义归一到同一编码（一致）；R6 尺寸差 7.0mm 远超容差 1mm——尺寸维度不一致，整体部分一致；容差口径参照 YY/T 1858—2022 Δ 思路（经验推断）",
+      "adjudicated_verdict": "PARTIAL",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-050",
+      "input": {
+        "exam_no": "EXAM-G050",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右下肺",
+            "siteCode": "T-D4003",
+            "sizeValue": 8.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右肺下叶",
+            "siteCode": "T-D4003",
+            "sizeValue": 15.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "PARTIAL",
+      "expected_basis": [
+        "R5",
+        "R6"
+      ],
+      "is_negative": true,
+      "basis": "R5 部位同义归一到同一编码（一致）；R6 尺寸差 7.0mm 远超容差 1mm——尺寸维度不一致，整体部分一致；容差口径参照 YY/T 1858—2022 Δ 思路（经验推断）",
+      "primary_verdict": "PARTIAL",
+      "primary_basis": "R5 部位同义归一到同一编码（一致）；R6 尺寸差 7.0mm 远超容差 1mm——尺寸维度不一致，整体部分一致；容差口径参照 YY/T 1858—2022 Δ 思路（经验推断）",
+      "secondary_verdict": "PARTIAL",
+      "secondary_basis": "R5 部位同义归一到同一编码（一致）；R6 尺寸差 7.0mm 远超容差 1mm——尺寸维度不一致，整体部分一致；容差口径参照 YY/T 1858—2022 Δ 思路（经验推断）",
+      "adjudicated_verdict": "PARTIAL",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-051",
+      "input": {
+        "exam_no": "EXAM-G051",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "左上肺",
+            "siteCode": "T-D4004",
+            "sizeValue": 6.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "左肺上叶",
+            "siteCode": "T-D4004",
+            "sizeValue": 6.2,
+            "sizeUnit": "mm",
+            "quantity": 3,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "PARTIAL",
+      "expected_basis": [
+        "R5",
+        "R7"
+      ],
+      "is_negative": true,
+      "basis": "R5 部位一致；R7 数量 1≠3 不一致（经验推断）——整体部分一致",
+      "primary_verdict": "PARTIAL",
+      "primary_basis": "R5 部位一致；R7 数量 1≠3 不一致（经验推断）——整体部分一致",
+      "secondary_verdict": "PARTIAL",
+      "secondary_basis": "R5 部位一致；R7 数量 1≠3 不一致（经验推断）——整体部分一致",
+      "adjudicated_verdict": "PARTIAL",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-052",
+      "input": {
+        "exam_no": "EXAM-G052",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "左上肺",
+            "siteCode": "T-D4004",
+            "sizeValue": 6.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "左肺上叶",
+            "siteCode": "T-D4004",
+            "sizeValue": 6.2,
+            "sizeUnit": "mm",
+            "quantity": 3,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "PARTIAL",
+      "expected_basis": [
+        "R5",
+        "R7"
+      ],
+      "is_negative": true,
+      "basis": "R5 部位一致；R7 数量 1≠3 不一致（经验推断）——整体部分一致",
+      "primary_verdict": "PARTIAL",
+      "primary_basis": "R5 部位一致；R7 数量 1≠3 不一致（经验推断）——整体部分一致",
+      "secondary_verdict": "PARTIAL",
+      "secondary_basis": "R5 部位一致；R7 数量 1≠3 不一致（经验推断）——整体部分一致",
+      "adjudicated_verdict": "PARTIAL",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-053",
+      "input": {
+        "exam_no": "EXAM-G053",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "左上肺",
+            "siteCode": "T-D4004",
+            "sizeValue": 6.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "左肺上叶",
+            "siteCode": "T-D4004",
+            "sizeValue": 6.2,
+            "sizeUnit": "mm",
+            "quantity": 3,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "PARTIAL",
+      "expected_basis": [
+        "R5",
+        "R7"
+      ],
+      "is_negative": true,
+      "basis": "R5 部位一致；R7 数量 1≠3 不一致（经验推断）——整体部分一致",
+      "primary_verdict": "PARTIAL",
+      "primary_basis": "R5 部位一致；R7 数量 1≠3 不一致（经验推断）——整体部分一致",
+      "secondary_verdict": "PARTIAL",
+      "secondary_basis": "R5 部位一致；R7 数量 1≠3 不一致（经验推断）——整体部分一致",
+      "adjudicated_verdict": "PARTIAL",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-054",
+      "input": {
+        "exam_no": "EXAM-G054",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "左上肺",
+            "siteCode": "T-D4004",
+            "sizeValue": 6.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "左肺上叶",
+            "siteCode": "T-D4004",
+            "sizeValue": 6.2,
+            "sizeUnit": "mm",
+            "quantity": 3,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "PARTIAL",
+      "expected_basis": [
+        "R5",
+        "R7"
+      ],
+      "is_negative": true,
+      "basis": "R5 部位一致；R7 数量 1≠3 不一致（经验推断）——整体部分一致",
+      "primary_verdict": "PARTIAL",
+      "primary_basis": "R5 部位一致；R7 数量 1≠3 不一致（经验推断）——整体部分一致",
+      "secondary_verdict": "PARTIAL",
+      "secondary_basis": "R5 部位一致；R7 数量 1≠3 不一致（经验推断）——整体部分一致",
+      "adjudicated_verdict": "PARTIAL",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-055",
+      "input": {
+        "exam_no": "EXAM-G055",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右下肺背段",
+            "siteCode": null,
+            "sizeValue": 8.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右肺下叶",
+            "siteCode": "T-D4003",
+            "sizeValue": 8.2,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_basis": [
+        "R5",
+        "R11"
+      ],
+      "is_negative": true,
+      "basis": "R5 报告写「右下肺背段」未命中部位同义词表，与 AI「右肺下叶」是否同一位置需临床裁决；DICOM PS3.16 解剖编码无法归一 → R11 需人工判定，不产生伪一致",
+      "primary_verdict": "NEEDS_REVIEW",
+      "primary_basis": "R5 报告写「右下肺背段」未命中部位同义词表，与 AI「右肺下叶」是否同一位置需临床裁决；DICOM PS3.16 解剖编码无法归一 → R11 需人工判定，不产生伪一致",
+      "secondary_verdict": "PARTIAL",
+      "secondary_basis": "第二标认为部位存疑但尺寸与数量一致，倾向部分一致",
+      "adjudicated_verdict": "NEEDS_REVIEW",
+      "adjudicator": "医务部",
+      "adjudicated_at": "2026-12-18",
+      "adjudication_note": "",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": true
+      }
+    },
+    {
+      "case_id": "G-056",
+      "input": {
+        "exam_no": "EXAM-G056",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右下肺背段",
+            "siteCode": null,
+            "sizeValue": 8.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右肺下叶",
+            "siteCode": "T-D4003",
+            "sizeValue": 8.2,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_basis": [
+        "R5",
+        "R11"
+      ],
+      "is_negative": true,
+      "basis": "R5 报告写「右下肺背段」未命中部位同义词表，与 AI「右肺下叶」是否同一位置需临床裁决；DICOM PS3.16 解剖编码无法归一 → R11 需人工判定，不产生伪一致",
+      "primary_verdict": "NEEDS_REVIEW",
+      "primary_basis": "R5 报告写「右下肺背段」未命中部位同义词表，与 AI「右肺下叶」是否同一位置需临床裁决；DICOM PS3.16 解剖编码无法归一 → R11 需人工判定，不产生伪一致",
+      "secondary_verdict": "NEEDS_REVIEW",
+      "secondary_basis": "R5 报告写「右下肺背段」未命中部位同义词表，与 AI「右肺下叶」是否同一位置需临床裁决；DICOM PS3.16 解剖编码无法归一 → R11 需人工判定，不产生伪一致",
+      "adjudicated_verdict": "NEEDS_REVIEW",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-057",
+      "input": {
+        "exam_no": "EXAM-G057",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": true,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右下肺背段",
+            "siteCode": null,
+            "sizeValue": 8.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右肺下叶",
+            "siteCode": "T-D4003",
+            "sizeValue": 8.2,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_basis": [
+        "R5",
+        "R11"
+      ],
+      "is_negative": true,
+      "basis": "R5 报告写「右下肺背段」未命中部位同义词表，与 AI「右肺下叶」是否同一位置需临床裁决；DICOM PS3.16 解剖编码无法归一 → R11 需人工判定，不产生伪一致",
+      "primary_verdict": "NEEDS_REVIEW",
+      "primary_basis": "R5 报告写「右下肺背段」未命中部位同义词表，与 AI「右肺下叶」是否同一位置需临床裁决；DICOM PS3.16 解剖编码无法归一 → R11 需人工判定，不产生伪一致",
+      "secondary_verdict": "NEEDS_REVIEW",
+      "secondary_basis": "R5 报告写「右下肺背段」未命中部位同义词表，与 AI「右肺下叶」是否同一位置需临床裁决；DICOM PS3.16 解剖编码无法归一 → R11 需人工判定，不产生伪一致",
+      "adjudicated_verdict": "NEEDS_REVIEW",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-058",
+      "input": {
+        "exam_no": "EXAM-G058",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": false,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右肺上叶",
+            "siteCode": "T-D4001",
+            "sizeValue": 8.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右肺上叶",
+            "siteCode": "T-D4001",
+            "sizeValue": 9.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_basis": [
+        "R6",
+        "R11"
+      ],
+      "is_negative": true,
+      "basis": "R6 本批尺寸容差未显式配置（经验推断项不得用默认值糊过去）——按 spec 判拒判 TOLERANCE_NOT_CONFIGURED，不出一致也不出不一致；R11 需人工补齐阈值",
+      "primary_verdict": "NEEDS_REVIEW",
+      "primary_basis": "R6 本批尺寸容差未显式配置（经验推断项不得用默认值糊过去）——按 spec 判拒判 TOLERANCE_NOT_CONFIGURED，不出一致也不出不一致；R11 需人工补齐阈值",
+      "secondary_verdict": "CONSISTENT",
+      "secondary_basis": "第二标误用了默认 1mm 容差，认为尺寸差在容差内",
+      "adjudicated_verdict": "NEEDS_REVIEW",
+      "adjudicator": "医务部",
+      "adjudicated_at": "2026-12-18",
+      "adjudication_note": "",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": true
+      }
+    },
+    {
+      "case_id": "G-059",
+      "input": {
+        "exam_no": "EXAM-G059",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": false,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右肺上叶",
+            "siteCode": "T-D4001",
+            "sizeValue": 8.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右肺上叶",
+            "siteCode": "T-D4001",
+            "sizeValue": 9.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_basis": [
+        "R6",
+        "R11"
+      ],
+      "is_negative": true,
+      "basis": "R6 本批尺寸容差未显式配置（经验推断项不得用默认值糊过去）——按 spec 判拒判 TOLERANCE_NOT_CONFIGURED，不出一致也不出不一致；R11 需人工补齐阈值",
+      "primary_verdict": "NEEDS_REVIEW",
+      "primary_basis": "R6 本批尺寸容差未显式配置（经验推断项不得用默认值糊过去）——按 spec 判拒判 TOLERANCE_NOT_CONFIGURED，不出一致也不出不一致；R11 需人工补齐阈值",
+      "secondary_verdict": "NEEDS_REVIEW",
+      "secondary_basis": "R6 本批尺寸容差未显式配置（经验推断项不得用默认值糊过去）——按 spec 判拒判 TOLERANCE_NOT_CONFIGURED，不出一致也不出不一致；R11 需人工补齐阈值",
+      "adjudicated_verdict": "NEEDS_REVIEW",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    },
+    {
+      "case_id": "G-060",
+      "input": {
+        "exam_no": "EXAM-G060",
+        "tolerance_mm": 1.0,
+        "tolerance_configured": false,
+        "binding_candidates": 1,
+        "report_findings": [
+          {
+            "siteText": "右肺上叶",
+            "siteCode": "T-D4001",
+            "sizeValue": 8.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false
+          }
+        ],
+        "ai_annotations": [
+          {
+            "siteText": "右肺上叶",
+            "siteCode": "T-D4001",
+            "sizeValue": 9.0,
+            "sizeUnit": "mm",
+            "quantity": 1,
+            "quantityIndeterminate": false,
+            "modelVersion": "v3.2",
+            "deliveryBatch": "<EXAMPLE_LOT>"
+          }
+        ]
+      },
+      "expected_verdict": "NEEDS_REVIEW",
+      "expected_basis": [
+        "R6",
+        "R11"
+      ],
+      "is_negative": true,
+      "basis": "R6 本批尺寸容差未显式配置（经验推断项不得用默认值糊过去）——按 spec 判拒判 TOLERANCE_NOT_CONFIGURED，不出一致也不出不一致；R11 需人工补齐阈值",
+      "primary_verdict": "NEEDS_REVIEW",
+      "primary_basis": "R6 本批尺寸容差未显式配置（经验推断项不得用默认值糊过去）——按 spec 判拒判 TOLERANCE_NOT_CONFIGURED，不出一致也不出不一致；R11 需人工补齐阈值",
+      "secondary_verdict": "NEEDS_REVIEW",
+      "secondary_basis": "R6 本批尺寸容差未显式配置（经验推断项不得用默认值糊过去）——按 spec 判拒判 TOLERANCE_NOT_CONFIGURED，不出一致也不出不一致；R11 需人工补齐阈值",
+      "adjudicated_verdict": "NEEDS_REVIEW",
+      "adjudicator": "",
+      "adjudicated_at": "",
+      "adjudication_note": "两份标注一致，无需裁定",
+      "labelers": {
+        "primary": "放射科医师",
+        "secondary": "临床数据中心AI评估岗",
+        "adjudicated": false
+      }
+    }
+  ]
+}

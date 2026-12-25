@@ -1,0 +1,21 @@
+{
+  "source": "local-synthetic",
+  "seed": 20261219,
+  "cases": 500,
+  "dirty_forms": [
+    "GB18030",
+    "缺列",
+    "多表头",
+    "空行",
+    "同一检查多行",
+    "超长文本"
+  ],
+  "files": [
+    "dicom-json.ndjson",
+    "report-findings.jsonl",
+    "sr.ndjson",
+    "vendor-ai-annotations-GB18030.csv"
+  ],
+  "payload_sha256": "e1a073c88c00a2ab3a26eab931319dc281d8b7a67e631a30a3b85b68e774f7fc",
+  "notice": "脚本化合成样例，仅用于适配层单测，不参与通过判定；无患者明细"
+}

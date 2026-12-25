@@ -1,0 +1,48 @@
+/* ------------------------------------------------------------------
+ * 原始草稿（未改写）· 仅作溯源，请勿引用。
+ * 本文件是 `cf_ui_ref.py --design-system` 生成器的原始输出：
+ *   主色 #F59E0B（琥珀）、背景 #FFFBEB、标题 Outfit / 正文 Work Sans（联网字体）。
+ * 已按 uis/UI_BASELINE.md 改写为 ../tokens.css（主色 #0891b2、中文系统字体栈）。
+ * 改写记录见 ../../docs/DESIGN.md。
+ * ------------------------------------------------------------------ */
+/* Design Tokens - Auto-generated */
+/* Do not edit directly - modify tokens.json instead */
+
+/* === PRIMITIVES === */
+:root {
+
+}
+
+/* === SEMANTIC === */
+:root {
+  --color-primary: #F59E0B;
+  --color-on-primary: #0F172A;
+  --color-secondary: #FBBF24;
+  --color-on-secondary: #0F172A;
+  --color-accent: #16A34A;
+  --color-on-accent: #000000;
+  --color-background: #FFFBEB;
+  --color-foreground: #0F172A;
+  --color-card: #FFFFFF;
+  --color-card-foreground: #0F172A;
+  --color-muted: #FCF6F0;
+  --color-muted-foreground: #475569;
+  --color-border: #FAEEE1;
+  --color-destructive: #DC2626;
+  --color-on-destructive: #FFFFFF;
+  --color-ring: #000000;
+  --font-heading: Outfit, sans-serif;
+  --font-body: "Work Sans", sans-serif;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+}
+
+/* === COMPONENTS === */
+:root {
+
+}

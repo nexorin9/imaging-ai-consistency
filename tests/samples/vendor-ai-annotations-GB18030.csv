@@ -1,0 +1,9 @@
+模型标注交付清单（示例交付）
+检查号,模型版本,交付批次,部位,尺寸数值,尺寸单位,数量
+EXAM-0001,v3.2,<EXAMPLE_LOT>,右下肺,8.2,mm,1
+
+EXAM-0002,v3.2,<EXAMPLE_LOT>,右肺下叶,13.6,mm,1
+EXAM-0002,v3.2,<EXAMPLE_LOT>,左肺上叶,6.0,mm
+EXAM-0003,v3.2,<EXAMPLE_LOT>,双肺散在,3.0,mm,多发
+EXAM-0004,v3.2,<EXAMPLE_LOT>,右肺中叶,5.0,mm,1
+EXAM-0006,v3.2,<EXAMPLE_LOT>,右肺下叶,4.0,mm,待定

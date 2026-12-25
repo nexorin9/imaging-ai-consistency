@@ -1,0 +1,27 @@
+# 运行时与本地产物
+.env
+.env.*
+target/
+logs/
+data/
+out/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.log
+*.class
+*.tmp
+*.temp
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.idea/
+.vscode/
+.DS_Store
+
+# round 元数据，不进项目仓库
+score.json
+
+# 注意：qrcode.jpg 属于随仓库发布的关注二维码，不得排除

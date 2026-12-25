@@ -1,0 +1,165 @@
+/* 设计令牌 · 影像 AI 模型一致性评估系统
+ *
+ * 生成来源：python3 cf_ui_ref.py --design-system -p "影像AI一致性评估" \
+ *            --query "clinical decision support audit table discrepancy review" \
+ *            --stack web --out .
+ *   → 生成器原始草稿保留在 design-system/upstream-draft/（未改写，仅作溯源）
+ * 改写依据：uis/UI_BASELINE.md（硬约束）
+ * 用途：① IM 群卡片主题片段（卡片 JSON payload 里的色值 / 字号 / 间距）
+ *       ② 开发期卡片预览校验页 ui/card-preview/（真实令牌渲染）
+ *       ③ 导出评估表 XLSX 的主题（列宽 / 对齐 / 表头底色）
+ *
+ * 纪律：令牌文件之外，代码中除 0 / 1px / 100% 外不得出现裸色值、裸字号、裸间距。
+ * 引用方式：<link rel="stylesheet" href="../../design-system/tokens.css">
+ */
+
+:root {
+  /* ===== 中性层（先建这层：底色靠 hairline 与轻微阴影分层，不靠大色块） ===== */
+  --color-bg: #f7f8f8;            /* 页面底色（预览页 / 群卡片外底） */
+  --color-surface: #ffffff;       /* 卡片表面 */
+  --color-surface-sunken: #f1f4f4; /* 表头底、凹陷区、代码块底 */
+  --color-border: #e3e7ea;        /* 1px 分隔线 */
+  --color-border-strong: #cbd5d9; /* 输入框描边、表格列分隔 */
+  --color-text: #1a1f24;          /* 主文字，不用纯黑 */
+  --color-text-muted: #5b6670;    /* 说明、时间、来源 */
+  --color-text-placeholder: #98a2ac; /* 仅 placeholder 与禁用态 */
+  --color-text-inverse: #ffffff;  /* 反色文字（主按钮上） */
+
+  /* ===== 主色：一个。医疗青（机构识别色方向），只用于主按钮 / 选中态 / 关键数据 ===== */
+  --color-primary: #0891b2;
+  --color-primary-strong: #0e7490;  /* 悬停 / 按下 */
+  --color-primary-soft: #22a2c4;    /* 图标、渐层，不做底色 */
+  --color-on-primary: #ffffff;
+  --color-primary-wash: #ecfeff;    /* 浅底：选中行、已确认条 */
+
+  /* ===== 语义四色：状态专用，不得挪作装饰 ===== */
+  --color-danger: #b42318;          /* 不一致 / 失败 / 必须处理 */
+  --color-danger-wash: #fef3f2;
+  --color-warning: #b54708;         /* 部分一致 / 待确认 / 需人工判定 */
+  --color-warning-wash: #fffaeb;
+  --color-success: #067647;         /* 一致 / 已闭环 / 已写回 */
+  --color-success-wash: #ecfdf3;
+  --color-info: #175cd3;            /* 提示 / 单列 / 说明 */
+  --color-info-wash: #eff8ff;
+
+  /* ===== 焦点环 ===== */
+  --color-ring: #0891b2;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* ===== 字体：中文系统栈，不联网加载（院内网出不去） ===== */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "HarmonyOS Sans SC", "Source Han Sans SC", "Microsoft YaHei", system-ui,
+    sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New",
+    monospace; /* 内部检查号 / 幂等键 / 错误码 / UID 用等宽 */
+
+  /* ===== 字号阶梯（基数 14，界面密度高于内容站） ===== */
+  --text-2xs: 0.6875rem; /* 11px 辅助标记、单位、轴标签 */
+  --text-xs: 0.75rem;    /* 12px 表头、辅助说明、原因码徽标 */
+  --text-sm: 0.8125rem;  /* 13px 表格正文、紧凑列表 */
+  --text-base: 0.875rem; /* 14px 正文、表单、按钮 */
+  --text-lg: 1rem;       /* 16px 区块标题、强调正文 */
+  --text-xl: 1.25rem;    /* 20px 小节标题 */
+  --text-2xl: 1.625rem;  /* 26px 页面主标题 */
+  --text-3xl: 2rem;      /* 32px 概览数字（五个计数格） */
+
+  --leading-tight: 1.25;   /* 标题 */
+  --leading-body: 1.5;     /* 正文 */
+  --leading-table: 1.35;   /* 表格 */
+  --leading-number: 1.1;   /* 数字卡片 */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;  /* 700 以上在中文里会糊 */
+
+  /* ===== 间距（4 基数，8 主格） ===== */
+  --space-1: 4px;   /* 图标与文字 */
+  --space-2: 8px;   /* 相邻控件、紧凑单元格 */
+  --space-3: 12px;  /* 表单行内间距 */
+  --space-4: 16px;  /* 卡片内边距、常规区块间距 */
+  --space-5: 20px;  /* 宽松内边距 */
+  --space-6: 24px;  /* 区块之间 */
+  --space-8: 32px;  /* 大区块之间 */
+  --space-10: 40px; /* 页面顶部留白 */
+
+  /* ===== 圆角与阴影（三级） ===== */
+  --radius-sm: 4px;   /* 徽标、标签 */
+  --radius-md: 6px;   /* 按钮、输入框 */
+  --radius-lg: 8px;   /* 卡片、面板 */
+  --shadow-card: 0 1px 2px rgba(26, 31, 36, 0.06);
+  --shadow-raised: 0 2px 8px rgba(26, 31, 36, 0.1);
+  --shadow-pressed: 0 1px 1px rgba(26, 31, 36, 0.08);
+
+  /* ===== 动效四档（只用前三处：按钮按下 / 行悬停 / 面板进出） ===== */
+  --dur-1: 120ms; /* 按钮、开关、勾选 */
+  --dur-2: 180ms; /* 悬停、展开、tooltip */
+  --dur-3: 240ms; /* 面板、抽屉、弹窗 */
+  --dur-4: 320ms; /* 路由切换、视图过渡 */
+  --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-move: ease-in-out;
+
+  /* ===== 表格（核查类产品的主界面） ===== */
+  --table-row-height: 36px;
+  --table-row-height-compact: 32px;
+  --table-row-height-clickable: 44px;
+  --table-header-height: 40px;
+  --table-header-bg: var(--color-surface-sunken);
+  --table-row-hover: var(--color-primary-wash);
+  --table-row-selected: var(--color-primary-wash);
+  --table-border: var(--color-border);
+
+  /* ===== 控件尺寸 ===== */
+  --control-height-sm: 32px;
+  --control-height-md: 36px;
+  --control-height-lg: 44px;
+  --icon-size-sm: 14px;
+  --icon-size-md: 16px;
+  --icon-size-lg: 20px;
+
+  /* ===== 判定结论 → 语义色映射（卡片与评估表共用同一套） ===== */
+  --verdict-consistent: var(--color-success);      /* 一致 */
+  --verdict-consistent-wash: var(--color-success-wash);
+  --verdict-partial: var(--color-warning);         /* 部分一致 */
+  --verdict-partial-wash: var(--color-warning-wash);
+  --verdict-inconsistent: var(--color-danger);      /* 不一致 */
+  --verdict-inconsistent-wash: var(--color-danger-wash);
+  --verdict-manual: var(--color-warning);           /* 需人工判定 */
+  --verdict-manual-wash: var(--color-warning-wash);
+  --verdict-unlisted: var(--color-info);            /* 单列（报告有 / AI 无 或反之） */
+  --verdict-unlisted-wash: var(--color-info-wash);
+  --verdict-rejected: var(--color-text-muted);      /* 拒判：算不了且说明为什么 */
+  --verdict-rejected-wash: var(--color-surface-sunken);
+  --verdict-degraded: var(--color-info);            /* 模型降级后的确定性结论 */
+  --verdict-degraded-wash: var(--color-info-wash);
+}
+
+/* ===== 工具类：数字列等宽 + 右对齐（核查类表格硬要求） ===== */
+.num,
+.tabular {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* 标识类文本：内部检查号 / 幂等键 / 错误码 / UID */
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== 焦点态：每个可交互元素都要有（禁止 outline: none 了事） ===== */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* ===== 降级：系统偏好减少动效时，时长归零，只保留状态变化 ===== */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+    --dur-4: 0ms;
+  }
+}

@@ -1,0 +1,3 @@
+﻿# 危急值数值阈值由本院检验/影像科依据现行制度配置后生效；本文件默认不内置任何医学阈值。
+# 列：metric,label,lower,upper,unit；数值落在 [lower, upper] 之外即命中。
+metric,label,lower,upper,unit
